@@ -12,7 +12,7 @@ This guide will show you on how to create your own companion mods using the read
 ## SubModule
 Firstly open SubModule.xml in the template folder.
 
-![image](https://user-images.githubusercontent.com/119555523/209420273-f0256439-2842-40b0-b2e8-d3c8d0e591f1.png)
+![image](https://user-images.githubusercontent.com/119555523/209441744-22f1987e-e459-47a8-918d-ebe8a6df2527.png)
 
 We will need to change some values of the XML files to your preferences. Your mod should not be named "Dummy Companion Mod" after all hehe.
 Change the following accordingly:
@@ -21,16 +21,17 @@ Change the following accordingly:
 * `<Id value="DummyCompanionMod" />` to ` <Id value="YOUR_MOD_ID" />`
     * [Note: Your mod ID must always be unique and different from other mods! And please AVOID using spacing, replace space with "_" if you need to.]
 
-After changing the above values, let's take a look at the XmlNode in the SubModule.xml
+After changing the above values, let's take a look at the XmlNodes in SubModule.xml
 
-![image](https://user-images.githubusercontent.com/119555523/209420872-153cd607-f0ae-4de2-91c2-f1395eef30b6.png)
+![image](https://user-images.githubusercontent.com/119555523/209441770-82ac729a-b51a-44b5-99f6-5560f6a032dc.png)
 
-To explain the below line of xml node:
+To explain the different lines of the XmlName nodes:
 ```
 <XmlName id="NPCCharacters" path="spcompanion" />
 ```
 * id="NPCCharacters"  => This will represent what the xml is for. In this case, it adds NPCCharacters which consists of NPCCharacter nodes which is our companion template.
 * path="spcompanion"  => This is the file path directory. `ModuleData/spcompanion.xml`
+
 Likewise for 
 ```
 <XmlName id="SPCultures" path="edit_spcultures"/>
@@ -45,7 +46,7 @@ And for
 * id="GameText"  => This will represent what the xml is for. In this case, it adds GameText which adds strings/text of what our companions will say during encounter.
 * path="wanderer_strings"  =>  This is the file path directory. `ModuleData/wanderer_strings.xml`
 
-For the above values, we will not be touching them in this tutorial. However do note that if you had changed the file name of spcompanions.xml, edit_spcultures.xml or , you will need to adjust the "path"!
+For the above values, we will not be touching them in this tutorial. However do note that if you had changed the file name of spcompanions.xml, edit_spcultures.xml or wanderer_strings.xml, you will need to adjust the "path"!
 
 # Creation of Companions
 ## SPCompanion.xml
@@ -306,7 +307,7 @@ Click on it and you should see this:
 At the top, you should see this. Click on the Battle Outfit button to set combat equipment sets first.
 
 ![image](https://user-images.githubusercontent.com/119555523/209437652-7b310b26-a4e7-4e61-90b0-da57dd2060d0.png)
-Just simply drag & drop the equipment you want as an equipment set, then click on "Add Equipment Set"
+Just simply drag & drop the equipment you want as an equipment set, then click on "Add Equipment Set". **[IMPORTANT]** If you are using equipment from mods, please keep track of which mods the equipment comes from!
 
 ![image](https://user-images.githubusercontent.com/119555523/209437515-8a8c1c98-a412-4bdb-a553-690603cfc242.png)
 After pressing the button, you can drag & drop the equipment you want as another equipment set and click the button again. Do this as many times as you want (how many equipment sets you want).
@@ -418,9 +419,13 @@ To explain the nodes of different id:
 With the above knowledge in mind, adjust the `text=""` to whatever the dialog should be!
 
 # Finishing up the mod
-You are almost done with your mod. All you need to is copy & paste the mod folder into bannerlord's modules folder.
+You are almost done with your mod. If you had added equipment/templates from other mods, please add their mod ids as a dependency in your SubModule.xml.
 
-Ensure that your file directories are formatted correctly. Directly under your mod folder should be a SubModule.xml and a ModuleData folder.
+![image](https://user-images.githubusercontent.com/119555523/209441664-403d0716-b075-4edc-8ae7-c5387232940d.png)
+
+Now all you need to is copy & paste the mod folder into bannerlord's modules folder.
+
+Ensure that your file directories are formatted correctly. Directly under your mod folder should be a SubModule.xml and a ModuleData folder:
 
 ![image](https://user-images.githubusercontent.com/119555523/209441366-9e6c388e-f97f-4b20-bfe5-bf9bdf2e3a93.png)
 
