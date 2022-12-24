@@ -66,10 +66,10 @@ First, we will be looking at the NPCCharacter node parameters first:
 
 Change the following accordingly:
 * `id="dummycompanionmod_thedummy"` to `id="a_very_unique_companion_id"`
-    * [Notes: Please change "a_very_unique_companion_id" to an id that is going to be relevant to your companion. What I will suggest for the id naming convention is: "modname_companionname" like the above image.]
+    * [Notes: Please change "a_very_unique_companion_id" to an id that is going to be relevant to your companion. What I will suggest for the id naming convention is "modname_companionname" like the above image.]
 * `name="{HERO.FIRSTNAME} the Dummy"` to `name="Any Name`
     * [Notes: {HERO.FIRSTNAME} will be replaced in-game with the character's name. For eg. "Slayer {HERO.FIRSTNAME}" may become "Slayer Derthert".
-* `age="32"` to `age="Companion Default Age"`
+* `age="32"`
     * [Notes: Not really important, but good to have. Sets your companion age. If the companion should be 18 years old, it should be `age="18"`]
 * `voice="ironic"` to any of the following:
     * `voice="curt"`
@@ -85,7 +85,7 @@ Change the following accordingly:
     * `culture="Culture.empire`
     * `culture="Culture.battania`
     * [Notes: This sets the character's culture]
-* `default_group="Ranged"` not required to change as it will be overriden, but good to change to identify the templates in the future.
+* `default_group="Ranged"` is not required to change as it will be overriden, but it is still good to change so as to identify the templates in the future.
     * `default_group="Infantry"`
     * `default_group="Ranged"`
     * `default_group="Cavalry"`
@@ -93,9 +93,12 @@ Change the following accordingly:
 * `is_hero="false"` should NOT be changed as this tells the game that this character is not a unique character. This is a template for other wanderers to spawn after all.
 * `occupation="wanderer"` should NOT be changed as this tells the game that the character that spawns from this template is a wanderer/companion
 
+## Setting Body Properties
+
 Next, we will be looking at the body properties of the character and how they should look like. 
 
 ![image](https://user-images.githubusercontent.com/119555523/209430741-a4a1588f-cdab-4670-97fb-eb5905e20791.png)
+
 You can change how the character looks by using one of the game's templates or by creating your own body properties.
 
 If you want to use one of the game's body property templates, please read "Using game's templates to set body properties".
@@ -119,6 +122,8 @@ so my companion's template xml should look like this
 Once done, you may skip "Using your own body properties" and continue from "Setting Skills"
 
 ### Using your own body properties
+[Skip if you are using game's templates for body properties]
+
 First, replace
 ```
 <face>
@@ -158,7 +163,7 @@ Values that you should take note of:
     * Build must be float (number with a decimal point) between 0 and 1.
     * Build determines how muscular a character is.
     * The build value in BodyProperties is the minimum build whereas the build value BodyPropertiesMax is the maximum build.
-* `key="XXX" is basically the face template.
+* `key="XXX"` is basically the face template.
 
 With the above knowledge, open up the game and click on Sandbox/New Campaign until you are at the character creation menu.
 
@@ -168,9 +173,10 @@ Finish designing your character and then press Ctrl + C on your keyboard to copy
 <BodyProperties version="4" age="87.49" weight="0.3978" build="0.5"  key="00137C0D8000165286D649896B75A37594CD68379F6167292A27C87C8A284DC70977669A0789678400000000000000000000000000000000000000003EFC2100"  />
 ```
 
-You can copy over the values in "age", "weight", "build" and "key" over to the original BodyProperties in your companion XML. It should look something like this:
+You can edit the values in "age", "weight", "build" and copy the "key" over to both the original BodyProperties and BodyPropertiesMax in your companion XML. It should look something like this:
 
-![image](https://user-images.githubusercontent.com/119555523/209434539-0b7b4a40-0e75-4fc5-8650-bbfbc8a1ef61.png)
+![image](https://user-images.githubusercontent.com/119555523/209442043-e9298345-b7b2-43c0-8151-64a842d8bc27.png)
+
 ^ Do note that the values for your age, weight, build and key does not need to be the same as the picture. 
 
 And that's it!
@@ -236,10 +242,10 @@ If done correctly, it should look something like this:
 ![image](https://user-images.githubusercontent.com/119555523/209435107-774626a0-ff10-4eca-8738-2a1d7587c62d.png)
 
 ## Setting Equipment
-You will notice that whenever you encounter a wanderer in taverns, they already have a combat equipment set and a civilian equipment set. This is what "Setting Equipment" will teach you on. There are 3 options for you, use existing equipment templates, or create a custom equipment roster, or both. Read "Setting Equipment using templates" for equipment templates, and "Setting Equipment using custom equipment rosters" for custom equipment rosters. Once you are done with setting the equipment, you can move on to "Adding T``emplate Into The Game's List".
+You will notice that whenever you encounter a wanderer in taverns, they already have a combat equipment set and a civilian equipment set. This is what "Setting Equipment" will teach you on. There are 3 options for you, use existing equipment templates, create a custom equipment roster, or both. Read "Setting Equipment using templates" for equipment templates, and "Setting Equipment using custom equipment rosters" for custom equipment rosters. Once you are done with setting the equipment, you can move on to "Adding Template Into The Game's List".
 
 ### Setting Equipment using templates
-In the companion template XML, we are using equipment templates that are from the base game:
+In spcompanions.xml, we are using equipment templates that are from the base game:
 
 ![image](https://user-images.githubusercontent.com/119555523/209435304-e74d0437-e66b-4889-b28f-ecc17ccba1b4.png)
 
@@ -255,14 +261,14 @@ You can find the list of the game's equipment sets in the following file:
 ![image](https://user-images.githubusercontent.com/119555523/209436210-194dc3da-ff87-4ebd-9ed3-8be6b0f2fd6f.png)
 
 
-Important thing to take note: The EquipmentSet in your companion template XML is DIFFERENT from the EquipmentSet in sandboxcore_equipment_sets.xml. The EquipmentSet in your companion template XML represents an EquipmentRoster template, whereas the EquipmentSet in sandboxcore_equipment_sets.xml represents a group of equipment that the companion/wanderer can spawn with. Thanks TW for making it confusing...
+Important thing to take note: The EquipmentSet in your spcompanions.xml is DIFFERENT from the EquipmentSet in sandboxcore_equipment_sets.xml. The EquipmentSet in your spcompanions.xml represents an EquipmentRoster template, whereas the EquipmentSet in sandboxcore_equipment_sets.xml represents a group of equipment that the companion/wanderer can spawn with. Thanks TW for making it confusing...
 
-Second thing to take note: Each EquipmentRoster may have more than 1 EquipmentSet. Each EquipmentRoster will contain <EquipmentSet> (group of equipment that companion/wanderer can spawn with) and 1 of them will be randomly chosen if there are more than 1 <EquipmentSet> in an EquipmentRoster. The logic of which <EquipmentSet> is used is as follows:
+Second thing to take note: Each EquipmentRoster may have more than 1 EquipmentSet. Each EquipmentRoster will contain `<EquipmentSet>` (group of equipment that companion/wanderer can spawn with) and 1 of them will be randomly chosen if there are more than 1 `<EquipmentSet>` in an EquipmentRoster. The logic of which `<EquipmentSet>` is used is as follows:
 ```
 0. Choose 1 Random Equipment Set(Equipment Template)
 1. Choose 1 Random <EquipmentRoster> from the Equipment Set(Equipment Template)
-2. Choose 1 Random combat <EquipmentSet> in the chosen <EquipmentSet>(Group Of Equipment)
-3. Choose 1 Random civilian <EquipmentSet> in the chosen <EquipmentSet>(Group Of Equipment)
+2. Choose 1 Random combat <EquipmentSet>(Group Of Equipment) in the chosen <EquipmentRoster>
+3. Choose 1 Random civilian <EquipmentSet>(Group Of Equipment) in the chosen <EquipmentRoster>
 4. Companion/Wanderer will use that combat <EquipmentSet>(Group Of Equipment) and civilian <EquipmentSet>(Group Of Equipment)
 ```
 
@@ -270,7 +276,7 @@ After choosing the equipment template(s), just copy and paste the id. For exampl
 ```
 <EquipmentRoster id="npc_companion_equipment_template_vlandia"
 ```
-, I will just add in the companion template xml:
+, I will just add the following into spcompanions.xml:
 ```
 <EquipmentSet id="npc_companion_equipment_template_vlandia" />
 ```
@@ -289,10 +295,11 @@ Before we continue, take note of the following few things:
 2. Every companion/wanderer can have multiple equipment rosters so that companions/wanderers spawned from the same template can have different variants of equipment.
 3. An EquipmentRoster is basically a group of equipment that a character can spawn with.
 
-In the `<Equipment>` node, we will directly be removing the <EquipmentSet> nodes and add EquipmentRosters instead:
+In the `<Equipment>` node, we will directly be removing the `<EquipmentSet>` nodes and add EquipmentRosters instead:
 
 ![image](https://user-images.githubusercontent.com/119555523/209436718-961a6f00-1160-494f-91dd-3e41feb16f69.png)
-The above image is a sample EquipmentRoster with 3 EquipmentSets(group of equipment), 2 of them being civilian set and 1 being combat set. This means that that every wanderer/companion spawned using this templates will have 2 variants of civilian sets while they all will have same combat set. It's good to have multiple EquipmentSets for both civilian and combat so that the chances of companions/wanderers having the same equipment will be minimized.
+
+The above image is a sample EquipmentRoster with 3 EquipmentSets(group of equipment), 2 of them are civilian sets while 1 of them is a combat set. This means that every wanderer/companion spawned using this template will have 2 variants of civilian sets while they all will have same combat set. It's good to have multiple EquipmentSets for both civilian and combat so that the chances of companions/wanderers having the same equipment will be minimized.
 
 As it is a hassle to look and visualize for the different equipment that we want and get its ID, we will be using [Troop Designer Continued](https://www.nexusmods.com/mountandblade2bannerlord/mods/4901) to generate EquipmentRosters for ourselves. Please download the mod "Troop Designer Continued". If you do not want to use the mod, unfortunately you will have to search through the game files yourself, which I will not recommend for beginner modders.
 
@@ -307,14 +314,17 @@ Click on it and you should see this:
 At the top, you should see this. Click on the Battle Outfit button to set combat equipment sets first.
 
 ![image](https://user-images.githubusercontent.com/119555523/209437652-7b310b26-a4e7-4e61-90b0-da57dd2060d0.png)
+
 Just simply drag & drop the equipment you want as an equipment set, then click on "Add Equipment Set". **[IMPORTANT]** If you are using equipment from mods, please keep track of which mods the equipment comes from!
 
 ![image](https://user-images.githubusercontent.com/119555523/209437515-8a8c1c98-a412-4bdb-a553-690603cfc242.png)
-After pressing the button, you can drag & drop the equipment you want as another equipment set and click the button again. Do this as many times as you want (how many equipment sets you want).
+
+After pressing the button, you can add another another equipment set by dragging & dropping the equipment again before clicking the "Add Equipment Set" button again. Do this as many times as you want (the number of equipment sets you want).
 
 Afterwards, let's start working on the civilian equipment sets. Click on the civilian button.
 
 ![image](https://user-images.githubusercontent.com/119555523/209437681-e2d2fceb-d76d-4d9b-a78a-7edcd8a0d332.png)
+
 Do the same thing as what you did for combat equipment sets. Add as many civilian equipment sets until you are satisfied.
 
 Once you are done adding all the equipment sets, click on the "Output Character" button below
@@ -325,7 +335,7 @@ You can IGNORE EVERYTHING and just press "Output" button.
 
 ![image](https://user-images.githubusercontent.com/119555523/209437747-151db7e7-37c4-46fd-9e8d-0db6db6d9fc8.png)
 
-Once you are done, we will retrieve the XML file it the mod generated. Go to the "Troop Designer Continued" mod folder in your game folder. The mod folder should be in:
+Once you are done, we will retrieve the XML file the mod generated. Go to the "Troop Designer Continued" mod folder in your game folder. The mod folder should be in:
 ```
 {GAME_FOLDER}\Modules
 ```
@@ -333,22 +343,25 @@ Open up the mod folder and open up the "ModuleData" folder. You should see a "ou
 
 ![image](https://user-images.githubusercontent.com/119555523/209437825-0dc7db34-98a8-4a8a-bd2d-230f302b59f2.png)
 
-Open the file and copy the <Equipments> node.
+Open the file and copy the `<Equipments>` node.
+
 ![image](https://user-images.githubusercontent.com/119555523/209437855-6d3de121-26ec-4e7b-ab42-51ceade3facd.png)
 
-Paste what you copied over the <Equipments> node in your companion template XML.
+Paste what you copied to replace the `<Equipments>` node in spcompanions.xml.
 
 ![image](https://user-images.githubusercontent.com/119555523/209437902-19bb09ff-3e5e-4fb2-b326-6ec4ccbd90e5.png)
 
 ## What if I want to add more companions/wanderers?
 
-Simply copy your existing <NPCCharacter> node,
+Simply copy your existing `<NPCCharacter>` node,
 
 ![image](https://user-images.githubusercontent.com/119555523/209438014-af15b6c7-dd4a-41d2-82a1-c2faba253808.png)
-and paste it under the <NPCCharacters> node.
+
+and paste it under the `<NPCCharacters>` node.
 
 ![image](https://user-images.githubusercontent.com/119555523/209438096-70308718-b41c-4114-9d67-e0d99b2d48d6.png)
-Afterwards, modify the 2nd <NPCCharacters> node from there.
+
+Afterwards, modify the 2nd `<NPCCharacter>` node from there.
 
 # Adding Template Into The Game's List
 
@@ -377,16 +390,17 @@ You can find your companion/wanderer template id in your spcompanion.xml which y
 
 ![image](https://user-images.githubusercontent.com/119555523/209438382-6e4ad3eb-7893-4825-bd18-139790a7f1d0.png)
 
-## What if I have more than 1 companion/wanderer templates that belong to the same culture?
+## What if I have more than 1 companion/wanderer templates that belongs to the SAME culture?
 Just add a new line here and change the id of your other companion/wanderer
 
 ![image](https://user-images.githubusercontent.com/119555523/209438447-cab36719-2305-456f-b4e9-4aa9e50b4427.png)
 
-## What if I have more than 1 companion/wanderer templates that belong to a different culture?
+## What if I have more than 1 companion/wanderer templates that belongs to a DIFFERENT culture?
 Just copy and paste from the existing vlandia node and paste it:
 
 ![image](https://user-images.githubusercontent.com/119555523/209438507-5549145a-9fc2-47d3-8e9b-ac49b73d8401.png)
-Under `<xsl:template match="Culture[@id='empire']/notable_and_wanderer_templates">`, depending on your needs, you may replace `'empire'` with:
+
+In `<xsl:template match="Culture[@id='empire']/notable_and_wanderer_templates">`, depending on your needs, you can replace `'empire'` with:
 * 'aserai'
 * 'vlandia'
 * 'sturgia'
@@ -404,7 +418,7 @@ Open up `wanderer_strings.xml` in your templates folder.
 You should see this:
 
 ![image](https://user-images.githubusercontent.com/119555523/209439851-46497efa-3822-40fb-b290-7850b0615881.png)
-Take note that for every companion, you will need 8 different <string> nodes.
+Take note that for every companion, you will need 8 different `<string>` nodes.
 
 First, change every text of "dummycompanionmod_thedummy" to the id of your companion.
 To explain the nodes of different id:
@@ -437,7 +451,7 @@ Both mods spawn wanderers in taverns or inns respectively.
 Open up the mod options and press the button for Refresh Wanderers. Your game will freeze for a short while while the game spawns companions for you.
 
 ![image](https://user-images.githubusercontent.com/119555523/209440832-fb08b1de-2d34-4332-ba06-3b2cc5e81f40.png)
-Once done, close the mod options and open up the N-cyclopedia by pressing the N key. Try to search for companions by their generic names. For example, this template mod's companions name will be "{HERO.FIRSTNAME} the Dummy". I will search using "Dummy".
+Once done, close the mod options and open up the N-cyclopedia by pressing the N key. Try to search for companions by their generic names. For example, this template companions' name will be "{HERO.FIRSTNAME} the Dummy". I will search using "Dummy".
 
 ![image](https://user-images.githubusercontent.com/119555523/209441271-9f9cab9d-2962-45cf-bdbc-db98db293bff.png)
 You can then get their locations and find them in the taverns.
