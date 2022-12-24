@@ -141,4 +141,8 @@ with
 ```
 To explain what we are doing, we are basically creating custom body properties without the use of a template. If you had noticed, we have a BodyProperties node and BodyPropertiesMax node. They are basically minimum and maximum values respectively that the body can randomize so that you will not have "clones" if both wanderers use the same template.
 
+Your companion xml should have look like this:
+
+![image](https://user-images.githubusercontent.com/119555523/209431446-67ec6d9c-41b8-4847-a4e2-1c1f03c6180c.png)
+
     
