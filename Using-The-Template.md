@@ -62,6 +62,7 @@ You will see an already-made dummy companion template for you. You will just nee
 First, we will be looking at the NPCCharacter node parameters first:
 
 ![image](https://user-images.githubusercontent.com/119555523/209421182-42059c37-2715-489f-9726-508e927a9ec1.png)
+
 Change the following accordingly:
 * `id="dummycompanionmod_thedummy"` to `id="a_very_unique_companion_id"`
     * [Notes: Please change "a_very_unique_companion_id" to an id that is going to be relevant to your companion. What I will suggest for the id naming convention is: "modname_companionname" like the above image.]
@@ -69,4 +70,75 @@ Change the following accordingly:
     * [Notes: {HERO.FIRSTNAME} will be replaced in-game with the character's name. For eg. "Slayer {HERO.FIRSTNAME}" may become "Slayer Derthert".
 * `age="32"` to `age="Companion Default Age"`
     * [Notes: Not really important, but good to have. Sets your companion age. If the companion should be 18 years old, it should be `age="18"`]
+* `voice="ironic"` to any of the following:
+    * `voice="curt"`
+    * `voice="earnest"`
+    * `voice="ironic"`
+    * `voice="softspoken"`
+    * [Notes: This sets the character's voice type]
+* `culture="Culture.vlandia"` to any of the following:
+    * `culture="Culture.vlandia`
+    * `culture="Culture.aserai`
+    * `culture="Culture.sturgia`
+    * `culture="Culture.khuzait`
+    * `culture="Culture.empire`
+    * `culture="Culture.battania`
+    * [Notes: This sets the character's culture]
+* `default_group="Ranged"` not required to change as it will be overriden, but good to change to identify the templates in the future.
+    * `default_group="Infantry"`
+    * `default_group="Ranged"`
+    * `default_group="Cavalry"`
+* `is_template="true"` should NOT be changed as this tells the game that this character is a template. We will need this template to spawn wanderers/companions.
+* `is_hero="false"` should NOT be changed as this tells the game that this character is not a unique character. This is a template for other wanderers to spawn after all.
+* `occupation="wanderer"` should NOT be changed as this tells the game that the character that spawns from this template is a wanderer/companion
 
+Next, we will be looking at the body properties of the character and how they should look like. 
+
+![image](https://user-images.githubusercontent.com/119555523/209430741-a4a1588f-cdab-4670-97fb-eb5905e20791.png)
+You can change how the character looks by using one of the game's templates or by creating your own body properties.
+
+If you want to use one of the game's body property templates, please read "Using game's templates to set body properties"
+If you want to design how your character should look like, please read "Using your own body properties"
+
+### Using game's templates to set body properties
+Open up your game directory and use the following file directory to go this xml file:
+```
+\Modules\SandBoxCore\ModuleData\sandboxcore_bodyproperties.xml
+```
+![image](https://user-images.githubusercontent.com/119555523/209430858-c1efe007-f787-43db-b8c9-93e9fe0edafe.png)
+
+In the opened file, you will a list of body property templates that you can use. I will be using this template from the above xml file:
+```
+<BodyProperty id="fighter_vlandia">
+```
+so my companion's template xml should look like this 
+
+![image](https://user-images.githubusercontent.com/119555523/209430970-f6050ab7-7541-4a77-8171-ee65dd68651b.png)
+
+Once done, you may skip "Using your own body properties" and continue from "Setting Skills"
+
+### Using your own body properties
+First, replace
+```
+<face>
+  <face_key_template value="BodyProperty.fighter_vlandia" />
+</face>
+```
+with
+```
+<face>
+  <BodyProperties version="4"
+    age="20.57"
+    weight="0.3164"
+    build="0.2485"
+    key="00052008000000010070030000001603003300110010200000000001010000000144501304010000000000000000000000000000000000000000000010880000" />
+  <BodyPropertiesMax version="4"
+    age="21.94"
+    weight="0.9923"
+    build="0.7052"
+    key="0010F80FC000370FFFFFEFEFFEEFFF7EEEFFFFFFFEF7EFFEFFFFFFFFFEFFFFFF07CBF0780CFFFFEF000000000000000000000000000000000000000061809105" />
+</face>
+```
+To explain what we are doing, we are basically creating custom body properties without the use of a template. If you had noticed, we have a BodyProperties node and BodyPropertiesMax node. They are basically minimum and maximum values respectively that the body can randomize so that you will not have "clones" if both wanderers use the same template.
+
+    
