@@ -97,8 +97,8 @@ Next, we will be looking at the body properties of the character and how they sh
 ![image](https://user-images.githubusercontent.com/119555523/209430741-a4a1588f-cdab-4670-97fb-eb5905e20791.png)
 You can change how the character looks by using one of the game's templates or by creating your own body properties.
 
-If you want to use one of the game's body property templates, please read "Using game's templates to set body properties"
-If you want to design how your character should look like, please read "Using your own body properties"
+If you want to use one of the game's body property templates, please read "Using game's templates to set body properties".
+If you want to design how your character should look like, please read "Using your own body properties".
 
 ### Using game's templates to set body properties
 Open up your game directory and use the following file directory to go this xml file:
@@ -417,6 +417,12 @@ To explain the nodes of different id:
 
 With the above knowledge in mind, adjust the `text=""` to whatever the dialog should be!
 
+# Finishing up the mod
+You are almost done with your mod. All you need to is copy & paste the mod folder into bannerlord's modules folder.
+
+Ensure that your file directories are formatted correctly. Directly under your mod folder should be a SubModule.xml and a ModuleData folder.
+
+![image](https://user-images.githubusercontent.com/119555523/209441366-9e6c388e-f97f-4b20-bfe5-bf9bdf2e3a93.png)
 
 # Testing the mod
 
