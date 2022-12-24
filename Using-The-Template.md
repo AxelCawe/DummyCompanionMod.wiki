@@ -21,6 +21,9 @@ Change the following accordingly:
 * `<Id value="DummyCompanionMod" />` to ` <Id value="YOUR_MOD_ID" />`
     * [Note: Your mod ID must always be unique and different from other mods! And please AVOID using spacing, replace space with "_" if you need to.]
 
+* `<Version value="v1.0.0" />` to `<Version value="vX.X.X" />` where X is a number.
+    * [Note: You do not need to change the value for now. But you should update the version number whenever you make changes so that your users can keep track.]
+
 After changing the above values, let's take a look at the XmlNodes in SubModule.xml
 
 ![image](https://user-images.githubusercontent.com/119555523/209441770-82ac729a-b51a-44b5-99f6-5560f6a032dc.png)
