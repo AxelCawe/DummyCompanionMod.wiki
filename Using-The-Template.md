@@ -159,6 +159,7 @@ Values that you should take note of:
 * `age="20.57"`
     * Age must be above or equal to 18 to prevent issues in the game.
     * The age value in BodyProperties is the minimum age whereas the age value in BodyPropertiesMax is the maximum age.
+    * Does not affect the age of the wanderers!
 * `weight="0.3164"`
     * Weight must be a float (number with decimal point) between 0 and 1.
     * Weight determines how fat a character is.
