@@ -74,6 +74,7 @@ Change the following accordingly:
     * [Notes: {HERO.FIRSTNAME} will be replaced in-game with the character's name. For eg. "Slayer {HERO.FIRSTNAME}" may become "Slayer Derthert".
 * `age="32"`
     * [Notes: Not really important, but good to have. Sets your companion age. If the companion should be 18 years old, it should be `age="18"`]
+    * [Notes: You can delete this entire line if you want to the age to be randomized.]
 * `voice="ironic"` to any of the following:
     * `voice="curt"`
     * `voice="earnest"`
