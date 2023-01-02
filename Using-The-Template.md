@@ -181,7 +181,7 @@ You can edit the values in "age", "weight", "build" and copy the "key" over to b
 
 ![image](https://user-images.githubusercontent.com/119555523/209442043-e9298345-b7b2-43c0-8151-64a842d8bc27.png)
 
-^ Do note that the values for your age, weight, build and key does not need to be the same as the picture. 
+^ Do note that the values for your age, weight, build and key does not need to be the same as the picture. The key in BodyProperties and BodyPropertiesMax should be different from each other! (Create 2 different faces in the character editor)
 
 And that's it!
 
