@@ -70,8 +70,8 @@ First, we will be looking at the NPCCharacter node parameters first:
 Change the following accordingly:
 * `id="dummycompanionmod_thedummy"` to `id="a_very_unique_companion_id"`
     * [Notes: Please change "a_very_unique_companion_id" to an id that is going to be relevant to your companion. What I will suggest for the id naming convention is "modname_companionname" like the above image.]
-* `name="{HERO.FIRSTNAME} the Dummy"` to `name="Any Name`
-    * [Notes: {HERO.FIRSTNAME} will be replaced in-game with the character's name. For eg. "Slayer {HERO.FIRSTNAME}" may become "Slayer Derthert".
+* `name="{FIRSTNAME} the Dummy"` to `name="Any Name`
+    * [Notes: {FIRSTNAME} will be replaced in-game with the character's name. For eg. "Slayer {FIRSTNAME}" may become "Slayer Derthert".
 * `age="32"`
     * [Sets your companion age. If the companion should be minimally 18 years old, it should be `age="18"`]
 * `voice="ironic"` to any of the following:
