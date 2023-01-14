@@ -455,7 +455,7 @@ Both mods spawn wanderers in taverns or inns respectively.
 Open up the mod options and press the button for Refresh Wanderers. Your game will freeze for a short while while the game spawns companions for you.
 
 ![image](https://user-images.githubusercontent.com/119555523/209440832-fb08b1de-2d34-4332-ba06-3b2cc5e81f40.png)
-Once done, close the mod options and open up the N-cyclopedia by pressing the N key. Try to search for companions by their generic names. For example, this template companions' name will be "{HERO.FIRSTNAME} the Dummy". I will search using "Dummy".
+Once done, close the mod options and open up the N-cyclopedia by pressing the N key. Try to search for companions by their generic names. For example, this template companions' name will be "{FIRSTNAME} the Dummy". I will search using "Dummy".
 
 Note that you may need to save and reload the game for them to appear on the encyclopedia!
 
